@@ -1,3 +1,4 @@
+import os
 from flask import Flask, jsonify
 
 app = Flask(__name__)
@@ -5,7 +6,7 @@ app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return jsonify(message="Bonjour depuis k8s-app")
+    return jsonify(message=os.getenv("APP_MESSAGE", "Bonjour depuis k8s-app"))
 
 
 @app.route("/health")
